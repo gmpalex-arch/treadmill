@@ -129,6 +129,17 @@
       <div class="card totals" id="statsTotals"></div>
       <div class="card" id="dayGoal" hidden></div>
       <div id="daySessions" hidden></div>
+      <div class="card" id="healthSteps">
+        <div class="goal-head"><div class="card-title" style="margin:0" data-i18n="dailySteps"></div><div class="goal-period" data-i18n="fromHealth"></div></div>
+        <div class="totals" id="hsTotals"></div>
+        <div class="hs-actions">
+          <button class="btn btn-primary" id="btnPasteSteps" data-i18n="pasteSteps"></button>
+          <button class="btn btn-secondary" id="btnEditSteps" data-i18n="stepsManual"></button>
+        </div>
+        <div class="chart-box chart-small"><canvas id="chartSteps"></canvas></div>
+        <p class="hint" data-i18n="last14Days"></p>
+        <button class="link-btn" id="btnStepsHelp" data-i18n="stepsHelp"></button>
+      </div>
 
       <h2 class="section-title" data-i18n="charts"></h2>
       <div class="segmented seg-4" id="chartMetric">

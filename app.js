@@ -5,7 +5,7 @@
    Όλα τα δεδομένα μένουν στο localStorage της συσκευής.
    ===================================================================== */
 
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.2.0';
 const STORE_KEY = 'treadmill.v1';
 const WALK_RUN_THRESHOLD = 6.5; // km/h
 
@@ -74,7 +74,22 @@ const I18N = {
     needForBmr: 'θέλει φύλο & έτος γέννησης',
     profileHint: 'Ενδεικτικές τιμές. Ο βασικός μεταβολισμός βγαίνει με τον τύπο Mifflin-St Jeor. Το ύψος δίνει βήματα και μήκος βήματος, το βάρος τις θερμίδες.',
     filterDay: 'Ημέρα', perDay: 'Ανά ημέρα (τελευταίες 14)', perDayHint: 'Πάτα μια μπάρα για να δεις εκείνη την ημέρα.',
-    dailyGoal: 'Ημερήσιος στόχος', todayLower: 'σήμερα', dayEmpty: 'Κανένα session αυτή την ημέρα.'
+    dailyGoal: 'Ημερήσιος στόχος', todayLower: 'σήμερα', dayEmpty: 'Κανένα session αυτή την ημέρα.',
+    dailySteps: 'Βήματα ημέρας 👣', fromHealth: 'από Health', pasteSteps: '📋 Επικόλληση', stepsManual: '✏️ Με το χέρι',
+    last14Days: 'Τελευταίες 14 ημέρες.', stepsHelp: 'Πώς στήνω τη Συντόμευση στο iPhone;',
+    stepsTotal: 'Σύνολο', stepsAvg: 'Μέσος όρος / ημέρα', stepsDaysRec: 'ημέρες με καταγραφή: {x}',
+    stepsNone: 'Δεν έχει καταγραφεί', stepsTreadmill: 'Στον διάδρομο: {x}', stepsDay: 'Βήματα',
+    stepsSaved: '👣 Αποθηκεύτηκαν: {x}', stepsDeleted: 'Τα βήματα της ημέρας σβήστηκαν',
+    pasteFailed: 'Δεν βρήκα αριθμό βημάτων στο πρόχειρο. Γράψ\' τον με το χέρι.',
+    stepsFor: 'Βήματα · {x}', stepsEditHint: 'Άφησέ το κενό για να σβήσεις την καταγραφή.', stepsInvalid: 'Μη έγκυρος αριθμός βημάτων.',
+    stepsHelpTitle: 'Βήματα από το Health',
+    stepsHelpBody: 'Μια ιστοσελίδα δεν μπορεί να διαβάσει μόνη της το Health, οπότε μια Συντόμευση τα αντιγράφει και εδώ τα επικολλάς. Στήσιμο μία φορά:<ol>' +
+      '<li>Άνοιξε την εφαρμογή <b>Συντομεύσεις</b> και πάτα <b>+</b>.</li>' +
+      '<li>Πρόσθεσε <b>«Εύρεση δειγμάτων Υγείας»</b> (Find Health Samples): Τύπος <b>Βήματα</b>, και φίλτρο <b>Ημερομηνία έναρξης → είναι σήμερα</b>.</li>' +
+      '<li>Πρόσθεσε <b>«Υπολογισμός στατιστικών»</b> (Calculate Statistics) → <b>Άθροισμα</b>.</li>' +
+      '<li>Πρόσθεσε <b>«Αντιγραφή στο πρόχειρο»</b> (Copy to Clipboard).</li>' +
+      '<li>Ονόμασέ τη π.χ. «Βήματα» και πάτα <b>Τέλος</b>. Την πρώτη φορά θα ζητήσει άδεια για το Health.</li></ol>' +
+      '<p>Κάθε μέρα: τρέξε τη Συντόμευση (ή πες «Siri, Βήματα»), άνοιξε τον Διάδρομο → Στατιστικά → <b>📋 Επικόλληση</b> → <b>Επικόλληση</b>. Αν ξαναεπικολλήσεις, η τιμή της ημέρας αντικαθίσταται.</p>'
   },
   en: {
     appTitle: 'Treadmill',
@@ -139,7 +154,22 @@ const I18N = {
     needForBmr: 'needs sex & year of birth',
     profileHint: 'Indicative values. BMR uses the Mifflin-St Jeor formula. Height drives steps and stride length, weight drives calories.',
     filterDay: 'Day', perDay: 'Per day (last 14)', perDayHint: 'Tap a bar to see that day.',
-    dailyGoal: 'Daily goal', todayLower: 'today', dayEmpty: 'No sessions on this day.'
+    dailyGoal: 'Daily goal', todayLower: 'today', dayEmpty: 'No sessions on this day.',
+    dailySteps: 'Daily steps 👣', fromHealth: 'from Health', pasteSteps: '📋 Paste', stepsManual: '✏️ Manual',
+    last14Days: 'Last 14 days.', stepsHelp: 'How do I set up the iPhone Shortcut?',
+    stepsTotal: 'Total', stepsAvg: 'Average / day', stepsDaysRec: 'days recorded: {x}',
+    stepsNone: 'Not recorded', stepsTreadmill: 'On the treadmill: {x}', stepsDay: 'Steps',
+    stepsSaved: '👣 Saved: {x}', stepsDeleted: 'Steps for the day removed',
+    pasteFailed: 'No step count found on the clipboard. Type it in instead.',
+    stepsFor: 'Steps · {x}', stepsEditHint: 'Leave it empty to remove the entry.', stepsInvalid: 'Invalid step count.',
+    stepsHelpTitle: 'Steps from Health',
+    stepsHelpBody: 'A web page cannot read Health by itself, so a Shortcut copies your steps and you paste them here. One-time setup:<ol>' +
+      '<li>Open the <b>Shortcuts</b> app and tap <b>+</b>.</li>' +
+      '<li>Add <b>Find Health Samples</b>: Type <b>Steps</b>, filter <b>Start Date → is today</b>.</li>' +
+      '<li>Add <b>Calculate Statistics</b> → <b>Sum</b>.</li>' +
+      '<li>Add <b>Copy to Clipboard</b>.</li>' +
+      '<li>Name it e.g. “Steps” and tap <b>Done</b>. The first run asks for Health access.</li></ol>' +
+      '<p>Every day: run the Shortcut (or say “Siri, Steps”), open Treadmill → Stats → <b>📋 Paste</b> → <b>Paste</b>. Pasting again replaces that day’s value.</p>'
   }
 };
 
@@ -152,6 +182,7 @@ function defaultState() {
     profile: { height: null, weight: null, sex: null, birthYear: null, targetWeight: null },
     sessions: [],
     weights: [],
+    dailySteps: {}, // { 'YYYY-MM-DD': βήματα ημέρας από το Health }
     goals: {
       daily: { metric: 'distance', target: null },
       weekly: { metric: 'distance', target: null },
@@ -169,6 +200,7 @@ function normalize(d) {
     profile: Object.assign({}, base.profile, d.profile || {}),
     sessions: Array.isArray(d.sessions) ? d.sessions.filter(isValidSession) : [],
     weights: Array.isArray(d.weights) ? d.weights.filter((w) => w && isDateStr(w.date) && num(w.weight) > 0) : [],
+    dailySteps: {},
     goals: {
       daily: Object.assign({}, base.goals.daily, (d.goals && d.goals.daily) || {}),
       weekly: Object.assign({}, base.goals.weekly, (d.goals && d.goals.weekly) || {}),
@@ -178,9 +210,14 @@ function normalize(d) {
   };
   out.sessions.forEach((s) => { if (!s.id) s.id = uid(); if (!s.mode) s.mode = 'auto'; });
   out.weights.forEach((w) => { if (!w.id) w.id = uid(); });
+  if (d.dailySteps && typeof d.dailySteps === 'object') {
+    Object.keys(d.dailySteps).forEach((k) => { const v = Math.round(num(d.dailySteps[k])); if (isDateStr(k) && validSteps(v)) out.dailySteps[k] = v; });
+  }
   if (!I18N[out.settings.lang]) out.settings.lang = 'el';
   return out;
 }
+
+const validSteps = (v) => Number.isFinite(v) && v >= 0 && v <= 200000;
 
 function isValidSession(s) {
   return s && isDateStr(s.date) && num(s.speed) > 0 && num(s.duration) > 0;
@@ -730,6 +767,7 @@ function renderStats() {
     list = statsPeriod === 'week' ? currentWeekSessions() : statsPeriod === 'month' ? currentMonthSessions() : state.sessions;
   }
   renderDayExtras(isDay ? list : null);
+  renderHealthSteps(isDay ? list : null);
   const tot = totalsOf(list);
   const avgSpeed = tot.time > 0 ? tot.distance / (tot.time / 60) : null;
   const box = (k, v, wide) => `<div class="total${wide ? ' wide' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
@@ -769,6 +807,84 @@ function renderDayExtras(list) {
       <span class="badge ${m.type}">${t(m.type)}</span>
     </div>`;
   }).join('')}</div>` : `<div class="card empty">${t('dayEmpty')}</div>`;
+}
+
+/* ---------------------------- Βήματα ημέρας (Health) ---------------------------- */
+// Τα φέρνει μια Συντόμευση του iPhone στο πρόχειρο· εδώ τα επικολλάμε (ή γράφονται με το χέρι).
+const stepsTargetDay = () => (statsPeriod === 'day' ? statsDay : todayStr());
+
+function renderHealthSteps(dayList) {
+  const box = (k, v, sub, wide) => `<div class="total${wide ? ' wide' : ''}"><div class="k">${k}</div><div class="v">${v}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
+  const ds = state.dailySteps;
+  if (dayList) {
+    const v = ds[statsDay];
+    const tm = totalsOf(dayList).steps;
+    $('hsTotals').innerHTML = box(t('stepsDay'), v !== undefined ? fmt(v) : '–', v !== undefined ? (tm ? t('stepsTreadmill', fmt(tm)) : '') : t('stepsNone'), true);
+  } else {
+    let from = null;
+    if (statsPeriod === 'week') from = toDateStr(weekStart(new Date()));
+    else if (statsPeriod === 'month') from = monthKey(new Date()) + '-01';
+    const vals = Object.keys(ds).filter((k) => !from || k >= from).map((k) => ds[k]);
+    const total = vals.reduce((a, b) => a + b, 0);
+    $('hsTotals').innerHTML = vals.length
+      ? box(t('stepsTotal'), fmt(total), t('stepsDaysRec', vals.length)) + box(t('stepsAvg'), fmt(total / vals.length))
+      : box(t('stepsDay'), '–', t('stepsNone'), true);
+  }
+  const days = aggregateDays('steps');
+  days.values = days.keys.map((k) => ds[k] || 0);
+  barChart('steps', 'chartSteps', days, 'steps', {
+    highlight: statsPeriod === 'day' ? days.keys.indexOf(statsDay) : days.keys.length - 1,
+    onClick: (i) => openDayStats(days.keys[i])
+  });
+}
+
+/** Βρίσκει τον αριθμό βημάτων (και προαιρετικά ημερομηνία YYYY-MM-DD) σε κείμενο του προχείρου. */
+function parseStepsText(text) {
+  if (typeof text !== 'string') return null;
+  let s = text.trim(), date = null;
+  const dm = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (dm) { date = `${dm[1]}-${pad(+dm[2])}-${pad(+dm[3])}`; s = s.replace(dm[0], ' '); }
+  const nm = s.match(/\d[\d.,\s\u00a0\u202f']*/);
+  if (!nm) return null;
+  let raw = nm[0].trim().replace(/[\s\u00a0\u202f']/g, '');
+  raw = raw.replace(/[.,]\d{1,2}$/, '').replace(/[.,]/g, ''); // δεκαδικά έξω, διαχωριστικά χιλιάδων έξω
+  const steps = parseInt(raw, 10);
+  if (!validSteps(steps)) return null;
+  if (!date || !isDateStr(date) || date > todayStr()) date = todayStr();
+  return { date, steps };
+}
+
+function setDaySteps(date, steps) {
+  if (steps === null) delete state.dailySteps[date];
+  else state.dailySteps[date] = steps;
+  persist();
+  if (statsPeriod === 'day' && date !== statsDay) openDayStats(date);
+  else renderStats();
+}
+
+async function pasteSteps() {
+  let text = null;
+  try { if (navigator.clipboard && navigator.clipboard.readText) text = await navigator.clipboard.readText(); } catch (e) { /* άρνηση ή δεν υποστηρίζεται */ }
+  const p = parseStepsText(text);
+  if (!p) { toast(t('pasteFailed'), 3500); return editSteps(todayStr()); }
+  setDaySteps(p.date, p.steps);
+  toast(t('stepsSaved', `${fmt(p.steps)} · ${fmtDate(p.date, { day: 'numeric', month: 'short' })}`));
+}
+
+async function editSteps(date) {
+  const cur = state.dailySteps[date];
+  const ok = await modal({
+    title: t('stepsFor', fmtDate(date, { weekday: 'short', day: 'numeric', month: 'short' })),
+    body: `<input id="stepsInput" class="input input-big" type="text" inputmode="numeric" autocomplete="off" value="${cur !== undefined ? cur : ''}"><p class="hint">${t('stepsEditHint')}</p>`,
+    okText: t('save')
+  });
+  if (!ok) return;
+  const val = $('stepsInput').value.trim();
+  if (val === '') { if (cur !== undefined) { setDaySteps(date, null); toast(t('stepsDeleted')); } return; }
+  const p = parseStepsText(val);
+  if (!p) return toast(t('stepsInvalid'));
+  setDaySteps(date, p.steps);
+  toast(t('stepsSaved', fmt(p.steps)));
 }
 
 function aggregateDays(metric, n = 14) {
@@ -1258,6 +1374,9 @@ function bindEvents() {
   $('dayPrev').addEventListener('click', () => openDayStats(toDateStr(addDays(parseDate(statsDay), -1))));
   $('dayNext').addEventListener('click', () => openDayStats(toDateStr(addDays(parseDate(statsDay), 1))));
   bindSegmented($('chartMetric'), (v) => { chartMetric = v; renderStatsCharts(); });
+  $('btnPasteSteps').addEventListener('click', pasteSteps);
+  $('btnEditSteps').addEventListener('click', () => editSteps(stepsTargetDay()));
+  $('btnStepsHelp').addEventListener('click', () => modal({ title: t('stepsHelpTitle'), body: t('stepsHelpBody'), cancelText: null }));
 
   // Στόχοι
   $('view-goals').addEventListener('change', onGoalChange);

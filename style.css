@@ -208,6 +208,11 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .total .v.neg { color: var(--accent); }
 
 .chart-box { position: relative; height: 230px; }
+.chart-box.chart-small { height: 160px; }
+.hs-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+#hsTotals { margin-top: 4px; }
+.modal-body ol { margin: 8px 0 0; padding-left: 22px; color: var(--text); }
+.modal-body ol li { margin: 6px 0; }
 
 /* ---------- Goals ---------- */
 .streak-card { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; }

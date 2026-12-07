@@ -1,6 +1,6 @@
 // Service worker: κρατάει όλα τα αρχεία της εφαρμογής στην cache ώστε να δουλεύει offline.
 // Αύξησε το VERSION όταν αλλάζεις αρχεία, για να ανανεωθεί η cache.
-const VERSION = 'v1.1.0';
+const VERSION = 'v1.2.0';
 const CACHE = 'treadmill-' + VERSION;
 const ASSETS = [
   './',
