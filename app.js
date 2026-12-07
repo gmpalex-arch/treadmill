@@ -5,7 +5,7 @@
    Όλα τα δεδομένα μένουν στο localStorage της συσκευής.
    ===================================================================== */
 
-const APP_VERSION = '1.3.0';
+const APP_VERSION = '1.3.1';
 const STORE_KEY = 'treadmill.v1';
 const WALK_RUN_THRESHOLD = 6.5; // km/h
 
@@ -81,6 +81,8 @@ const I18N = {
     syncNeedSetup: 'Βάλε πρώτα repo και κλειδί στις Ρυθμίσεις.', syncOffline: 'Δεν υπάρχει σύνδεση.',
     syncBadToken: 'Το κλειδί δεν δουλεύει (έληξε ή λάθος).', syncNotFound: 'Δεν βρέθηκε το repo/issue ή το κλειδί δεν έχει πρόσβαση.',
     syncDone: '👣 Ήρθαν νέα βήματα ({x} ημέρες)', syncNothing: 'Όλα ενημερωμένα ✓',
+    copyForShortcut: 'Για τη Συντόμευση (ενέργεια «Λήψη περιεχομένων URL»):', copyUrl: '📋 Αντιγραφή URL', copyAuth: '📋 Αντιγραφή τιμής Authorization',
+    copied: 'Αντιγράφηκε ✓', copyFailed: 'Δεν έγινε αντιγραφή.',
     syncLast: 'Τελευταίος συγχρονισμός: {x}', syncNever: 'Δεν έχει γίνει ακόμα συγχρονισμός.', syncOff: 'Αυτόματα βήματα: ανενεργά (δες Ρυθμίσεις).',
     dailySteps: 'Βήματα ημέρας 👣', fromHealth: 'από Health', pasteSteps: '📋 Επικόλληση', stepsManual: '✏️ Με το χέρι',
     last14Days: 'Τελευταίες 14 ημέρες.', stepsHelp: 'Πώς στήνω τα αυτόματα βήματα;',
@@ -90,14 +92,15 @@ const I18N = {
     pasteFailed: 'Δεν βρήκα αριθμό βημάτων στο πρόχειρο. Γράψ\' τον με το χέρι.',
     stepsFor: 'Βήματα · {x}', stepsEditHint: 'Άφησέ το κενό για να σβήσεις την καταγραφή.', stepsInvalid: 'Μη έγκυρος αριθμός βημάτων.',
     stepsHelpTitle: 'Βήματα από το Health',
-    stepsHelpBody: 'Στήσιμο μία φορά. Μετά τα βήματα έρχονται μόνα τους:<ol>' +
-      '<li>Στις <b>Ρυθμίσεις</b> αυτής της εφαρμογής βάλε το κλειδί (token) του GitHub.</li>' +
-      '<li>Στις <b>Συντομεύσεις</b> φτιάξε νέα συντόμευση «Βήματα Sync» με 3 ενέργειες:<br>' +
-      '① <b>Εύρεση δειγμάτων Υγείας</b> (Find Health Samples): Τύπος <b>Βήματα</b>, φίλτρο <b>Ημερομηνία έναρξης → είναι σήμερα</b>.<br>' +
-      '② <b>Υπολογισμός στατιστικών</b> (Calculate Statistics) → <b>Άθροισμα</b>.<br>' +
-      '③ <b>Λήψη περιεχομένων URL</b> (Get Contents of URL): <code style="word-break:break-all">{x}</code> · Μέθοδος <b>POST</b> · Κεφαλίδα <b>Authorization</b> = <b>Bearer</b> κενό και το κλειδί · Σώμα αιτήματος <b>JSON</b>: κλειδί <b>body</b>, τύπος Κείμενο, τιμή η μεταβλητή <b>Στατιστικά</b>.</li>' +
-      '<li>Συντομεύσεις → <b>Αυτοματισμός</b> → <b>+</b> → <b>Ώρα της ημέρας</b> (π.χ. 13:00, Καθημερινά) → <b>Άμεση εκτέλεση</b> → ενέργεια <b>Εκτέλεση συντόμευσης «Βήματα Sync»</b>. Κάνε το ίδιο για 19:00 και 23:00.</li></ol>' +
-      '<p>Αν το κινητό είναι κλειδωμένο εκείνη την ώρα, το iPhone δεν δίνει τα βήματα, γι\' αυτό βάζουμε 3 ώρες. Κρατιέται πάντα η μεγαλύτερη τιμή της ημέρας. Η «Επικόλληση» μένει ως εφεδρεία.</p>'
+    stepsHelpBody: 'Στήσιμο μία φορά, μετά όλα γίνονται μόνα τους:<ol>' +
+      '<li>Ρυθμίσεις αυτής της εφαρμογής: επικόλλησε το κλειδί → <b>Αποθήκευση</b>.</li>' +
+      '<li>Συντομεύσεις → <b>+</b> → όνομα <b>Βήματα Sync</b>, με 3 ενέργειες:<br>' +
+      '① <b>Εύρεση δειγμάτων Υγείας</b>: Τύπος <b>Βήματα</b>, φίλτρο <b>Ημερομηνία έναρξης → είναι σήμερα</b>.<br>' +
+      '② <b>Υπολογισμός στατιστικών</b> → <b>Άθροισμα</b>.<br>' +
+      '③ <b>Λήψη περιεχομένων URL</b>: URL = «Αντιγραφή URL» · <b>POST</b> · Κεφαλίδα <code>Authorization</code> = «Αντιγραφή τιμής Authorization» · Σώμα <b>JSON</b>: <code>body</code> (Κείμενο) = μεταβλητή <b>Στατιστικά</b>.</li>' +
+      '<li>Αυτοματισμός → <b>+</b> → <b>Εφαρμογή</b> → διάλεξε όσες ανοίγεις συχνά (π.χ. Viber, WhatsApp, Instagram, Safari, Υγεία) → <b>Ανοίγει</b> → <b>Άμεση εκτέλεση</b> → <b>Εκτέλεση συντόμευσης: Βήματα Sync</b>.</li>' +
+      '<li>Ακόμα ένας: <b>Ώρα της ημέρας 23:59</b>, Καθημερινά → <b>Άμεση εκτέλεση</b> → ίδια συντόμευση.</li></ol>' +
+      '<p>Η ημέρα μετράει 00:00–23:59. Η εφαρμογή παίρνει τα νέα βήματα κάθε φορά που την ανοίγεις και κρατά τη μεγαλύτερη τιμή της ημέρας.</p>'
   },
   en: {
     appTitle: 'Treadmill',
@@ -169,6 +172,8 @@ const I18N = {
     syncNeedSetup: 'Enter the repo and key in Settings first.', syncOffline: 'No connection.',
     syncBadToken: 'The key does not work (expired or wrong).', syncNotFound: 'Repo/issue not found, or the key has no access.',
     syncDone: '👣 New steps arrived ({x} days)', syncNothing: 'Up to date ✓',
+    copyForShortcut: 'For the Shortcut (“Get Contents of URL” action):', copyUrl: '📋 Copy URL', copyAuth: '📋 Copy Authorization value',
+    copied: 'Copied ✓', copyFailed: 'Could not copy.',
     syncLast: 'Last sync: {x}', syncNever: 'Not synced yet.', syncOff: 'Automatic steps: off (see Settings).',
     dailySteps: 'Daily steps 👣', fromHealth: 'from Health', pasteSteps: '📋 Paste', stepsManual: '✏️ Manual',
     last14Days: 'Last 14 days.', stepsHelp: 'How do I set up automatic steps?',
@@ -178,14 +183,15 @@ const I18N = {
     pasteFailed: 'No step count found on the clipboard. Type it in instead.',
     stepsFor: 'Steps · {x}', stepsEditHint: 'Leave it empty to remove the entry.', stepsInvalid: 'Invalid step count.',
     stepsHelpTitle: 'Steps from Health',
-    stepsHelpBody: 'One-time setup. After that, steps arrive by themselves:<ol>' +
-      '<li>In this app’s <b>Settings</b>, enter your GitHub key (token).</li>' +
-      '<li>In <b>Shortcuts</b>, create a shortcut “Steps Sync” with 3 actions:<br>' +
+    stepsHelpBody: 'One-time setup, then everything runs by itself:<ol>' +
+      '<li>This app’s Settings: paste the key → <b>Save</b>.</li>' +
+      '<li>Shortcuts → <b>+</b> → name it <b>Steps Sync</b>, with 3 actions:<br>' +
       '① <b>Find Health Samples</b>: Type <b>Steps</b>, filter <b>Start Date → is today</b>.<br>' +
       '② <b>Calculate Statistics</b> → <b>Sum</b>.<br>' +
-      '③ <b>Get Contents of URL</b>: <code style="word-break:break-all">{x}</code> · Method <b>POST</b> · Header <b>Authorization</b> = <b>Bearer</b>, a space and the key · Request Body <b>JSON</b>: key <b>body</b>, type Text, value the <b>Statistics</b> variable.</li>' +
-      '<li>Shortcuts → <b>Automation</b> → <b>+</b> → <b>Time of Day</b> (e.g. 13:00, Daily) → <b>Run Immediately</b> → action <b>Run Shortcut “Steps Sync”</b>. Repeat for 19:00 and 23:00.</li></ol>' +
-      '<p>If the phone is locked at that time, iPhone won’t share steps, hence 3 times a day. The highest value of the day is kept. Paste stays as a fallback.</p>'
+      '③ <b>Get Contents of URL</b>: URL = “Copy URL” · <b>POST</b> · Header <code>Authorization</code> = “Copy Authorization value” · Body <b>JSON</b>: <code>body</code> (Text) = <b>Statistics</b> variable.</li>' +
+      '<li>Automation → <b>+</b> → <b>App</b> → pick apps you open often (e.g. Viber, WhatsApp, Instagram, Safari, Health) → <b>Is Opened</b> → <b>Run Immediately</b> → <b>Run Shortcut: Steps Sync</b>.</li>' +
+      '<li>One more: <b>Time of Day 23:59</b>, Daily → <b>Run Immediately</b> → same shortcut.</li></ol>' +
+      '<p>A day counts 00:00–23:59. The app fetches new steps every time you open it and keeps the highest value of the day.</p>'
   }
 };
 
@@ -942,6 +948,11 @@ async function syncSteps(manual = false) {
   if (currentView === 'settings') renderSyncStatus();
 }
 
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); toast(t('copied')); }
+  catch (e) { toast(t('copyFailed')); }
+}
+
 function saveSyncSettings() {
   const repo = $('syncRepo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, '');
   const token = $('syncToken').value.trim();
@@ -1474,7 +1485,15 @@ function bindEvents() {
   bindSegmented($('chartMetric'), (v) => { chartMetric = v; renderStatsCharts(); });
   $('btnPasteSteps').addEventListener('click', pasteSteps);
   $('btnEditSteps').addEventListener('click', () => editSteps(stepsTargetDay()));
-  $('btnStepsHelp').addEventListener('click', () => modal({ title: t('stepsHelpTitle'), body: t('stepsHelpBody', esc(syncCommentsUrl())), cancelText: null }));
+  const showStepsHelp = () => modal({ title: t('stepsHelpTitle'), body: t('stepsHelpBody'), cancelText: null });
+  $('btnStepsHelp').addEventListener('click', showStepsHelp);
+  $('btnSyncHelp').addEventListener('click', showStepsHelp);
+  $('btnCopyUrl').addEventListener('click', () => copyText(syncCommentsUrl()));
+  $('btnCopyAuth').addEventListener('click', () => {
+    const tok = $('syncToken').value.trim() || state.sync.token;
+    if (!tok) return toast(t('syncNeedSetup'));
+    copyText('Bearer ' + tok);
+  });
   $('btnSyncSave').addEventListener('click', saveSyncSettings);
   $('btnSyncNow').addEventListener('click', () => syncSteps(true));
 
