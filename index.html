@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0e14">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Διάδρομος">
+  <meta name="format-detection" content="telephone=no">
+  <title>Διάδρομος</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="topTitle">Διάδρομος</h1>
+    <button class="icon-btn" id="btnSettings" aria-label="Ρυθμίσεις" data-i18n-aria="settings">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </header>
+
+  <div class="demo-banner" id="demoBanner" hidden>
+    <span data-i18n="demoBanner"></span>
+    <button class="btn btn-small btn-danger-outline" id="btnDemoBannerDelete" data-i18n="demoDelete"></button>
+  </div>
+
+  <main id="main">
+    <!-- ============ ΝΕΟ SESSION ============ -->
+    <section class="view" id="view-new">
+      <div class="edit-banner" id="editBanner" hidden>
+        <span data-i18n="editingSession"></span>
+        <button class="btn btn-small btn-ghost" id="btnCancelEdit" data-i18n="cancel"></button>
+      </div>
+
+      <div class="card">
+        <label class="field">
+          <span class="field-label" data-i18n="date"></span>
+          <input type="date" id="fDate" class="input">
+        </label>
+
+        <div class="field">
+          <span class="field-label"><span data-i18n="speed"></span> <small>(km/h)</small></span>
+          <div class="stepper">
+            <button class="step-btn" data-step="fSpeed" data-delta="-0.1" aria-label="-">−</button>
+            <input type="text" inputmode="decimal" id="fSpeed" class="input input-big" placeholder="0" autocomplete="off">
+            <button class="step-btn" data-step="fSpeed" data-delta="0.1" aria-label="+">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label"><span data-i18n="incline"></span> <small>(%)</small></span>
+          <div class="stepper">
+            <button class="step-btn" data-step="fIncline" data-delta="-0.5" aria-label="-">−</button>
+            <input type="text" inputmode="decimal" id="fIncline" class="input input-big" value="0" autocomplete="off">
+            <button class="step-btn" data-step="fIncline" data-delta="0.5" aria-label="+">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label"><span data-i18n="duration"></span> <small>(<span data-i18n="unitMin"></span>)</small></span>
+          <div class="stepper">
+            <button class="step-btn" data-step="fDuration" data-delta="-0.5" aria-label="-">−</button>
+            <input type="text" inputmode="decimal" id="fDuration" class="input input-big" placeholder="0" autocomplete="off">
+            <button class="step-btn" data-step="fDuration" data-delta="0.5" aria-label="+">+</button>
+          </div>
+          <div class="hint" id="durationHint"></div>
+        </div>
+
+        <div class="field">
+          <span class="field-label"><span data-i18n="weight"></span> <small>(kg)</small></span>
+          <div class="stepper">
+            <button class="step-btn" data-step="fWeight" data-delta="-0.1" aria-label="-">−</button>
+            <input type="text" inputmode="decimal" id="fWeight" class="input input-big" placeholder="0" autocomplete="off">
+            <button class="step-btn" data-step="fWeight" data-delta="0.1" aria-label="+">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label" data-i18n="activityType"></span>
+          <div class="segmented" id="fMode">
+            <button data-value="auto" data-i18n="modeAuto"></button>
+            <button data-value="walk" data-i18n="walk"></button>
+            <button data-value="run" data-i18n="run"></button>
+          </div>
+          <div class="hint" id="modeHint"></div>
+        </div>
+      </div>
+
+      <div class="card results" id="liveResults">
+        <div class="result"><div class="r-label" data-i18n="distance"></div><div class="r-value" id="rDistance">–</div></div>
+        <div class="result"><div class="r-label" data-i18n="pace"></div><div class="r-value" id="rPace">–</div></div>
+        <div class="result"><div class="r-label" data-i18n="calories"></div><div class="r-value" id="rKcal">–</div></div>
+        <div class="result"><div class="r-label" data-i18n="steps"></div><div class="r-value" id="rSteps">–</div></div>
+        <div class="result"><div class="r-label" data-i18n="stride"></div><div class="r-value small" id="rStride">–</div></div>
+        <div class="result"><div class="r-label" data-i18n="kcalPerMin"></div><div class="r-value small" id="rKcalMin">–</div></div>
+      </div>
+      <div class="warn" id="heightWarn" hidden>
+        <span data-i18n="needHeight"></span>
+        <button class="link-btn" data-goto="profile" data-i18n="openProfile"></button>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="btnSaveSession" data-i18n="save"></button>
+    </section>
+
+    <!-- ============ ΙΣΤΟΡΙΚΟ ============ -->
+    <section class="view" id="view-history" hidden>
+      <div id="historyList"></div>
+    </section>
+
+    <!-- ============ ΣΤΑΤΙΣΤΙΚΑ ============ -->
+    <section class="view" id="view-stats" hidden>
+      <div class="segmented seg-4" id="statsPeriod">
+        <button data-value="day" data-i18n="filterDay"></button>
+        <button data-value="week" data-i18n="filterWeek"></button>
+        <button data-value="month" data-i18n="filterMonth"></button>
+        <button data-value="all" data-i18n="filterAll"></button>
+      </div>
+      <div class="day-picker" id="dayPicker" hidden>
+        <button class="step-btn" id="dayPrev" aria-label="‹">‹</button>
+        <input type="date" id="statsDate" class="input">
+        <button class="step-btn" id="dayNext" aria-label="›">›</button>
+      </div>
+      <div class="day-label" id="dayLabel" hidden></div>
+      <div class="card totals" id="statsTotals"></div>
+      <div class="card" id="dayGoal" hidden></div>
+      <div id="daySessions" hidden></div>
+
+      <h2 class="section-title" data-i18n="charts"></h2>
+      <div class="segmented seg-4" id="chartMetric">
+        <button data-value="distance" data-i18n="metricDistanceShort"></button>
+        <button data-value="kcal" data-i18n="metricKcalShort"></button>
+        <button data-value="steps" data-i18n="steps"></button>
+        <button data-value="time" data-i18n="time"></button>
+      </div>
+      <div class="card">
+        <div class="card-title" data-i18n="perDay"></div>
+        <div class="chart-box"><canvas id="chartDay"></canvas></div>
+        <p class="hint" data-i18n="perDayHint"></p>
+      </div>
+      <div class="card">
+        <div class="card-title" data-i18n="perWeek"></div>
+        <div class="chart-box"><canvas id="chartWeek"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title" data-i18n="perMonth"></div>
+        <div class="chart-box"><canvas id="chartMonth"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ============ ΣΤΟΧΟΙ ============ -->
+    <section class="view" id="view-goals" hidden>
+      <div class="card streak-card">
+        <div class="streak">
+          <div class="streak-num" id="streakCurrent">0</div>
+          <div class="streak-label" data-i18n="currentStreak"></div>
+        </div>
+        <div class="streak">
+          <div class="streak-num muted" id="streakBest">0</div>
+          <div class="streak-label" data-i18n="bestStreak"></div>
+        </div>
+      </div>
+
+      <div class="card" id="goalDaily"></div>
+      <div class="card" id="goalWeekly"></div>
+      <div class="card" id="goalMonthly"></div>
+
+      <h2 class="section-title" data-i18n="records"></h2>
+      <div class="card" id="recordsList"></div>
+    </section>
+
+    <!-- ============ ΒΑΡΟΣ ============ -->
+    <section class="view" id="view-weight" hidden>
+      <div class="card">
+        <div class="card-title" data-i18n="weightLog"></div>
+        <div class="row-2">
+          <label class="field">
+            <span class="field-label" data-i18n="date"></span>
+            <input type="date" id="wDate" class="input">
+          </label>
+          <label class="field">
+            <span class="field-label"><span data-i18n="weight"></span> <small>(kg)</small></span>
+            <input type="text" inputmode="decimal" id="wValue" class="input" placeholder="0" autocomplete="off">
+          </label>
+        </div>
+        <button class="btn btn-primary btn-block" id="btnAddWeight" data-i18n="addWeight"></button>
+      </div>
+
+      <div class="card totals" id="weightSummary"></div>
+
+      <div class="card">
+        <div class="chart-box"><canvas id="chartWeight"></canvas></div>
+      </div>
+
+      <h2 class="section-title" data-i18n="weightHistory"></h2>
+      <div class="card list-card" id="weightList"></div>
+    </section>
+
+    <!-- ============ ΠΡΟΦΙΛ ============ -->
+    <section class="view" id="view-profile" hidden>
+      <div class="card">
+        <div class="card-title" data-i18n="myDetails"></div>
+        <div class="field">
+          <span class="field-label" data-i18n="sex"></span>
+          <div class="segmented" id="pSex">
+            <button data-value="male" data-i18n="male"></button>
+            <button data-value="female" data-i18n="female"></button>
+          </div>
+        </div>
+        <div class="row-2">
+          <label class="field">
+            <span class="field-label"><span data-i18n="height"></span> <small>(cm)</small></span>
+            <input type="text" inputmode="decimal" id="pHeight" class="input" placeholder="175" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label" data-i18n="birthYear"></span>
+            <input type="text" inputmode="numeric" id="pBirthYear" class="input" placeholder="1985" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label"><span data-i18n="weight"></span> <small>(kg)</small></span>
+            <input type="text" inputmode="decimal" id="pWeight" class="input" placeholder="75" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label"><span data-i18n="targetWeight"></span> <small>(kg)</small></span>
+            <input type="text" inputmode="decimal" id="pTargetWeight" class="input" placeholder="70" autocomplete="off">
+          </label>
+        </div>
+        <button class="btn btn-primary btn-block" id="btnSaveProfile" data-i18n="save"></button>
+      </div>
+
+      <h2 class="section-title" data-i18n="myNumbers"></h2>
+      <div class="card totals" id="profileStats"></div>
+      <p class="hint" data-i18n="profileHint"></p>
+    </section>
+
+    <!-- ============ ΡΥΘΜΙΣΕΙΣ ============ -->
+    <section class="view" id="view-settings" hidden>
+      <div class="card">
+        <div class="card-title" data-i18n="language"></div>
+        <div class="segmented" id="langSwitch">
+          <button data-value="el">Ελληνικά</button>
+          <button data-value="en">English</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" data-i18n="backup"></div>
+        <p class="hint" data-i18n="backupHint"></p>
+        <button class="btn btn-secondary btn-block" id="btnExport" data-i18n="exportJson"></button>
+        <button class="btn btn-secondary btn-block" id="btnImport" data-i18n="importJson"></button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+
+      <div class="card">
+        <div class="card-title" data-i18n="demoData"></div>
+        <button class="btn btn-secondary btn-block" id="btnDemoLoad" data-i18n="demoLoad"></button>
+        <button class="btn btn-danger-outline btn-block" id="btnDemoDelete" data-i18n="demoDelete"></button>
+      </div>
+
+      <div class="card">
+        <button class="btn btn-danger btn-block" id="btnDeleteAll" data-i18n="deleteAll"></button>
+      </div>
+      <p class="footnote"><span data-i18n="localOnly"></span><br><span id="appVersion"></span></p>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button data-view="new" class="tab">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      <span data-i18n="tabNew"></span>
+    </button>
+    <button data-view="history" class="tab">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span data-i18n="tabHistory"></span>
+    </button>
+    <button data-view="stats" class="tab">
+      <svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>
+      <span data-i18n="tabStats"></span>
+    </button>
+    <button data-view="goals" class="tab">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+      <span data-i18n="tabGoals"></span>
+    </button>
+    <button data-view="weight" class="tab">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M9 9.5a4 4 0 0 1 6 0M12 9.5l1.2-1.6"/></svg>
+      <span data-i18n="tabWeight"></span>
+    </button>
+    <button data-view="profile" class="tab">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      <span data-i18n="tabProfile"></span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modalCancel"></button>
+        <button class="btn btn-primary" id="modalOk"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="lib/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

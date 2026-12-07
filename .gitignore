@@ -1,0 +1,12 @@
+# Μόνο για τοπικές δοκιμές / σημειώσεις – δεν ανεβαίνουν στο GitHub
+dev-server.js
+CLAUDE.md
+.claude/
+
+# Αρχεία συστήματος και εργαλείων
+node_modules/
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
