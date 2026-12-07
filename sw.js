@@ -1,6 +1,6 @@
 // Service worker: κρατάει όλα τα αρχεία της εφαρμογής στην cache ώστε να δουλεύει offline.
 // Αύξησε το VERSION όταν αλλάζεις αρχεία, για να ανανεωθεί η cache.
-const VERSION = 'v1.3.1';
+const VERSION = 'v1.3.2';
 const CACHE = 'treadmill-' + VERSION;
 const ASSETS = [
   './',
@@ -15,7 +15,11 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // cache: 'reload' = πάντα φρέσκα από το δίκτυο, όχι από την HTTP cache του browser
+  // (το GitHub Pages στέλνει max-age=600, οπότε αλλιώς μπορεί να μπει στην cache η παλιά έκδοση).
+  event.waitUntil(caches.open(CACHE)
+    .then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -34,7 +38,12 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const network = fetch(req).then((res) => {
+    // cache: 'no-cache' = ρωτάει πάντα τον server αν άλλαξε το αρχείο (παρακάμπτει το max-age=600).
+    // Οι σελίδες (navigate) δεν δέχονται init, γι' αυτό φτιάχνουμε νέο αίτημα από το URL.
+    const netReq = req.mode === 'navigate'
+      ? new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })
+      : new Request(req, { cache: 'no-cache' });
+    const network = fetch(netReq).then((res) => {
       if (res && res.ok) cache.put(req, res.clone());
       return res;
     });

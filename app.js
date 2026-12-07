@@ -5,7 +5,7 @@
    Όλα τα δεδομένα μένουν στο localStorage της συσκευής.
    ===================================================================== */
 
-const APP_VERSION = '1.3.1';
+const APP_VERSION = '1.3.2';
 const STORE_KEY = 'treadmill.v1';
 const WALK_RUN_THRESHOLD = 6.5; // km/h
 
