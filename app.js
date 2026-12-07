@@ -5,7 +5,7 @@
    Όλα τα δεδομένα μένουν στο localStorage της συσκευής.
    ===================================================================== */
 
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.3.0';
 const STORE_KEY = 'treadmill.v1';
 const WALK_RUN_THRESHOLD = 6.5; // km/h
 
@@ -75,21 +75,29 @@ const I18N = {
     profileHint: 'Ενδεικτικές τιμές. Ο βασικός μεταβολισμός βγαίνει με τον τύπο Mifflin-St Jeor. Το ύψος δίνει βήματα και μήκος βήματος, το βάρος τις θερμίδες.',
     filterDay: 'Ημέρα', perDay: 'Ανά ημέρα (τελευταίες 14)', perDayHint: 'Πάτα μια μπάρα για να δεις εκείνη την ημέρα.',
     dailyGoal: 'Ημερήσιος στόχος', todayLower: 'σήμερα', dayEmpty: 'Κανένα session αυτή την ημέρα.',
+    autoSteps: 'Αυτόματα βήματα (GitHub)',
+    autoStepsHint: 'Ένας αυτοματισμός στο iPhone στέλνει τα βήματα του Health σε ιδιωτικό repo και η εφαρμογή τα διαβάζει μόνη της όταν ανοίγει.',
+    syncRepo: 'Repo (χρήστης/όνομα)', syncToken: 'Κλειδί GitHub (token)', syncSave: 'Αποθήκευση & συγχρονισμός', syncNow: '🔄 Συγχρονισμός τώρα',
+    syncNeedSetup: 'Βάλε πρώτα repo και κλειδί στις Ρυθμίσεις.', syncOffline: 'Δεν υπάρχει σύνδεση.',
+    syncBadToken: 'Το κλειδί δεν δουλεύει (έληξε ή λάθος).', syncNotFound: 'Δεν βρέθηκε το repo/issue ή το κλειδί δεν έχει πρόσβαση.',
+    syncDone: '👣 Ήρθαν νέα βήματα ({x} ημέρες)', syncNothing: 'Όλα ενημερωμένα ✓',
+    syncLast: 'Τελευταίος συγχρονισμός: {x}', syncNever: 'Δεν έχει γίνει ακόμα συγχρονισμός.', syncOff: 'Αυτόματα βήματα: ανενεργά (δες Ρυθμίσεις).',
     dailySteps: 'Βήματα ημέρας 👣', fromHealth: 'από Health', pasteSteps: '📋 Επικόλληση', stepsManual: '✏️ Με το χέρι',
-    last14Days: 'Τελευταίες 14 ημέρες.', stepsHelp: 'Πώς στήνω τη Συντόμευση στο iPhone;',
+    last14Days: 'Τελευταίες 14 ημέρες.', stepsHelp: 'Πώς στήνω τα αυτόματα βήματα;',
     stepsTotal: 'Σύνολο', stepsAvg: 'Μέσος όρος / ημέρα', stepsDaysRec: 'ημέρες με καταγραφή: {x}',
     stepsNone: 'Δεν έχει καταγραφεί', stepsTreadmill: 'Στον διάδρομο: {x}', stepsDay: 'Βήματα',
     stepsSaved: '👣 Αποθηκεύτηκαν: {x}', stepsDeleted: 'Τα βήματα της ημέρας σβήστηκαν',
     pasteFailed: 'Δεν βρήκα αριθμό βημάτων στο πρόχειρο. Γράψ\' τον με το χέρι.',
     stepsFor: 'Βήματα · {x}', stepsEditHint: 'Άφησέ το κενό για να σβήσεις την καταγραφή.', stepsInvalid: 'Μη έγκυρος αριθμός βημάτων.',
     stepsHelpTitle: 'Βήματα από το Health',
-    stepsHelpBody: 'Μια ιστοσελίδα δεν μπορεί να διαβάσει μόνη της το Health, οπότε μια Συντόμευση τα αντιγράφει και εδώ τα επικολλάς. Στήσιμο μία φορά:<ol>' +
-      '<li>Άνοιξε την εφαρμογή <b>Συντομεύσεις</b> και πάτα <b>+</b>.</li>' +
-      '<li>Πρόσθεσε <b>«Εύρεση δειγμάτων Υγείας»</b> (Find Health Samples): Τύπος <b>Βήματα</b>, και φίλτρο <b>Ημερομηνία έναρξης → είναι σήμερα</b>.</li>' +
-      '<li>Πρόσθεσε <b>«Υπολογισμός στατιστικών»</b> (Calculate Statistics) → <b>Άθροισμα</b>.</li>' +
-      '<li>Πρόσθεσε <b>«Αντιγραφή στο πρόχειρο»</b> (Copy to Clipboard).</li>' +
-      '<li>Ονόμασέ τη π.χ. «Βήματα» και πάτα <b>Τέλος</b>. Την πρώτη φορά θα ζητήσει άδεια για το Health.</li></ol>' +
-      '<p>Κάθε μέρα: τρέξε τη Συντόμευση (ή πες «Siri, Βήματα»), άνοιξε τον Διάδρομο → Στατιστικά → <b>📋 Επικόλληση</b> → <b>Επικόλληση</b>. Αν ξαναεπικολλήσεις, η τιμή της ημέρας αντικαθίσταται.</p>'
+    stepsHelpBody: 'Στήσιμο μία φορά. Μετά τα βήματα έρχονται μόνα τους:<ol>' +
+      '<li>Στις <b>Ρυθμίσεις</b> αυτής της εφαρμογής βάλε το κλειδί (token) του GitHub.</li>' +
+      '<li>Στις <b>Συντομεύσεις</b> φτιάξε νέα συντόμευση «Βήματα Sync» με 3 ενέργειες:<br>' +
+      '① <b>Εύρεση δειγμάτων Υγείας</b> (Find Health Samples): Τύπος <b>Βήματα</b>, φίλτρο <b>Ημερομηνία έναρξης → είναι σήμερα</b>.<br>' +
+      '② <b>Υπολογισμός στατιστικών</b> (Calculate Statistics) → <b>Άθροισμα</b>.<br>' +
+      '③ <b>Λήψη περιεχομένων URL</b> (Get Contents of URL): <code style="word-break:break-all">{x}</code> · Μέθοδος <b>POST</b> · Κεφαλίδα <b>Authorization</b> = <b>Bearer</b> κενό και το κλειδί · Σώμα αιτήματος <b>JSON</b>: κλειδί <b>body</b>, τύπος Κείμενο, τιμή η μεταβλητή <b>Στατιστικά</b>.</li>' +
+      '<li>Συντομεύσεις → <b>Αυτοματισμός</b> → <b>+</b> → <b>Ώρα της ημέρας</b> (π.χ. 13:00, Καθημερινά) → <b>Άμεση εκτέλεση</b> → ενέργεια <b>Εκτέλεση συντόμευσης «Βήματα Sync»</b>. Κάνε το ίδιο για 19:00 και 23:00.</li></ol>' +
+      '<p>Αν το κινητό είναι κλειδωμένο εκείνη την ώρα, το iPhone δεν δίνει τα βήματα, γι\' αυτό βάζουμε 3 ώρες. Κρατιέται πάντα η μεγαλύτερη τιμή της ημέρας. Η «Επικόλληση» μένει ως εφεδρεία.</p>'
   },
   en: {
     appTitle: 'Treadmill',
@@ -155,21 +163,29 @@ const I18N = {
     profileHint: 'Indicative values. BMR uses the Mifflin-St Jeor formula. Height drives steps and stride length, weight drives calories.',
     filterDay: 'Day', perDay: 'Per day (last 14)', perDayHint: 'Tap a bar to see that day.',
     dailyGoal: 'Daily goal', todayLower: 'today', dayEmpty: 'No sessions on this day.',
+    autoSteps: 'Automatic steps (GitHub)',
+    autoStepsHint: 'An iPhone automation sends your Health steps to a private repo and the app reads them by itself when it opens.',
+    syncRepo: 'Repo (user/name)', syncToken: 'GitHub key (token)', syncSave: 'Save & sync', syncNow: '🔄 Sync now',
+    syncNeedSetup: 'Enter the repo and key in Settings first.', syncOffline: 'No connection.',
+    syncBadToken: 'The key does not work (expired or wrong).', syncNotFound: 'Repo/issue not found, or the key has no access.',
+    syncDone: '👣 New steps arrived ({x} days)', syncNothing: 'Up to date ✓',
+    syncLast: 'Last sync: {x}', syncNever: 'Not synced yet.', syncOff: 'Automatic steps: off (see Settings).',
     dailySteps: 'Daily steps 👣', fromHealth: 'from Health', pasteSteps: '📋 Paste', stepsManual: '✏️ Manual',
-    last14Days: 'Last 14 days.', stepsHelp: 'How do I set up the iPhone Shortcut?',
+    last14Days: 'Last 14 days.', stepsHelp: 'How do I set up automatic steps?',
     stepsTotal: 'Total', stepsAvg: 'Average / day', stepsDaysRec: 'days recorded: {x}',
     stepsNone: 'Not recorded', stepsTreadmill: 'On the treadmill: {x}', stepsDay: 'Steps',
     stepsSaved: '👣 Saved: {x}', stepsDeleted: 'Steps for the day removed',
     pasteFailed: 'No step count found on the clipboard. Type it in instead.',
     stepsFor: 'Steps · {x}', stepsEditHint: 'Leave it empty to remove the entry.', stepsInvalid: 'Invalid step count.',
     stepsHelpTitle: 'Steps from Health',
-    stepsHelpBody: 'A web page cannot read Health by itself, so a Shortcut copies your steps and you paste them here. One-time setup:<ol>' +
-      '<li>Open the <b>Shortcuts</b> app and tap <b>+</b>.</li>' +
-      '<li>Add <b>Find Health Samples</b>: Type <b>Steps</b>, filter <b>Start Date → is today</b>.</li>' +
-      '<li>Add <b>Calculate Statistics</b> → <b>Sum</b>.</li>' +
-      '<li>Add <b>Copy to Clipboard</b>.</li>' +
-      '<li>Name it e.g. “Steps” and tap <b>Done</b>. The first run asks for Health access.</li></ol>' +
-      '<p>Every day: run the Shortcut (or say “Siri, Steps”), open Treadmill → Stats → <b>📋 Paste</b> → <b>Paste</b>. Pasting again replaces that day’s value.</p>'
+    stepsHelpBody: 'One-time setup. After that, steps arrive by themselves:<ol>' +
+      '<li>In this app’s <b>Settings</b>, enter your GitHub key (token).</li>' +
+      '<li>In <b>Shortcuts</b>, create a shortcut “Steps Sync” with 3 actions:<br>' +
+      '① <b>Find Health Samples</b>: Type <b>Steps</b>, filter <b>Start Date → is today</b>.<br>' +
+      '② <b>Calculate Statistics</b> → <b>Sum</b>.<br>' +
+      '③ <b>Get Contents of URL</b>: <code style="word-break:break-all">{x}</code> · Method <b>POST</b> · Header <b>Authorization</b> = <b>Bearer</b>, a space and the key · Request Body <b>JSON</b>: key <b>body</b>, type Text, value the <b>Statistics</b> variable.</li>' +
+      '<li>Shortcuts → <b>Automation</b> → <b>+</b> → <b>Time of Day</b> (e.g. 13:00, Daily) → <b>Run Immediately</b> → action <b>Run Shortcut “Steps Sync”</b>. Repeat for 19:00 and 23:00.</li></ol>' +
+      '<p>If the phone is locked at that time, iPhone won’t share steps, hence 3 times a day. The highest value of the day is kept. Paste stays as a fallback.</p>'
   }
 };
 
@@ -188,7 +204,9 @@ function defaultState() {
       weekly: { metric: 'distance', target: null },
       monthly: { metric: 'distance', target: null }
     },
-    settings: { lang: 'el', seeded: false }
+    settings: { lang: 'el', seeded: false },
+    // Αυτόματα βήματα: η Συντόμευση του iPhone γράφει σχόλια στο issue, η εφαρμογή τα διαβάζει.
+    sync: { repo: 'gmpalex-arch/treadmill-data', issue: 1, token: '', since: null, lastSync: null, lastError: null }
   };
 }
 
@@ -206,7 +224,8 @@ function normalize(d) {
       weekly: Object.assign({}, base.goals.weekly, (d.goals && d.goals.weekly) || {}),
       monthly: Object.assign({}, base.goals.monthly, (d.goals && d.goals.monthly) || {})
     },
-    settings: Object.assign({}, base.settings, d.settings || {})
+    settings: Object.assign({}, base.settings, d.settings || {}),
+    sync: Object.assign({}, base.sync, (d.sync && typeof d.sync === 'object') ? d.sync : {})
   };
   out.sessions.forEach((s) => { if (!s.id) s.id = uid(); if (!s.mode) s.mode = 'auto'; });
   out.weights.forEach((w) => { if (!w.id) w.id = uid(); });
@@ -830,6 +849,7 @@ function renderHealthSteps(dayList) {
       ? box(t('stepsTotal'), fmt(total), t('stepsDaysRec', vals.length)) + box(t('stepsAvg'), fmt(total / vals.length))
       : box(t('stepsDay'), '–', t('stepsNone'), true);
   }
+  $('hsSync').textContent = syncStatusText();
   const days = aggregateDays('steps');
   days.values = days.keys.map((k) => ds[k] || 0);
   barChart('steps', 'chartSteps', days, 'steps', {
@@ -860,6 +880,78 @@ function setDaySteps(date, steps) {
   persist();
   if (statsPeriod === 'day' && date !== statsDay) openDayStats(date);
   else renderStats();
+}
+
+/* ---------- Αυτόματος συγχρονισμός: σχόλια του issue στο ιδιωτικό repo ---------- */
+const syncConfigured = () => !!state.sync.token && /^[\w.-]+\/[\w.-]+$/.test(state.sync.repo || '');
+const syncCommentsUrl = () => `https://api.github.com/repos/${state.sync.repo || 'χρήστης/repo'}/issues/${state.sync.issue || 1}/comments`;
+let syncing = false, lastSyncTry = 0;
+
+function syncStatusText() {
+  const s = state.sync;
+  if (!syncConfigured()) return t('syncOff');
+  if (s.lastError) return '⚠️ ' + s.lastError;
+  if (!s.lastSync) return t('syncNever');
+  return t('syncLast', new Date(s.lastSync).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
+}
+function renderSyncStatus() { $('syncStatus').textContent = syncStatusText(); }
+
+/** Ένα σχόλιο = βήματα. Αν δεν γράφει ημερομηνία, μετράει η (τοπική) ημέρα που γράφτηκε. */
+function parseSyncComment(c) {
+  const body = String((c && c.body) || '');
+  const p = parseStepsText(body);
+  if (!p) return null;
+  if (!/\d{4}-\d{1,2}-\d{1,2}/.test(body) && c.created_at) {
+    const d = new Date(c.created_at);
+    if (!isNaN(d)) p.date = toDateStr(d);
+  }
+  return p;
+}
+
+async function syncSteps(manual = false) {
+  const s = state.sync;
+  if (!syncConfigured()) { if (manual) toast(t('syncNeedSetup')); return; }
+  if (syncing || (!manual && Date.now() - lastSyncTry < 60000)) return;
+  if (navigator.onLine === false) { if (manual) toast(t('syncOffline')); return; }
+  syncing = true; lastSyncTry = Date.now();
+  let changed = new Set();
+  try {
+    let newest = s.since;
+    for (let page = 1; page <= 50; page++) {
+      const url = syncCommentsUrl() + `?per_page=100&page=${page}` + (s.since ? `&since=${encodeURIComponent(s.since)}` : '');
+      const res = await fetch(url, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${s.token}` } });
+      if (!res.ok) throw new Error(res.status === 401 ? t('syncBadToken') : (res.status === 404 || res.status === 403) ? t('syncNotFound') : 'HTTP ' + res.status);
+      const list = await res.json();
+      list.forEach((c) => {
+        const p = parseSyncComment(c);
+        // Κρατάμε τη μεγαλύτερη τιμή της ημέρας (μια εκτέλεση με κλειδωμένο κινητό μπορεί να δώσει 0).
+        if (p && !(state.dailySteps[p.date] >= p.steps)) { state.dailySteps[p.date] = p.steps; changed.add(p.date); }
+        if (c.updated_at && (!newest || c.updated_at > newest)) newest = c.updated_at;
+      });
+      if (list.length < 100) break;
+    }
+    s.since = newest; s.lastSync = new Date().toISOString(); s.lastError = null;
+  } catch (e) {
+    s.lastError = (e && e.message) || String(e);
+    if (manual) toast('⚠️ ' + s.lastError, 3500);
+  }
+  syncing = false;
+  persist();
+  if (manual && !s.lastError) toast(changed.size ? t('syncDone', changed.size) : t('syncNothing'));
+  if (currentView === 'stats') renderStats();
+  if (currentView === 'settings') renderSyncStatus();
+}
+
+function saveSyncSettings() {
+  const repo = $('syncRepo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, '');
+  const token = $('syncToken').value.trim();
+  if (repo !== state.sync.repo) state.sync.since = null;
+  state.sync.repo = repo;
+  state.sync.token = token;
+  state.sync.lastError = null;
+  persist();
+  $('syncRepo').value = repo;
+  syncSteps(true);
 }
 
 async function pasteSteps() {
@@ -1194,6 +1286,9 @@ function saveProfile() {
 function renderSettings() {
   setSegmented($('langSwitch'), state.settings.lang);
   $('appVersion').textContent = `v${APP_VERSION}`;
+  $('syncRepo').value = state.sync.repo || '';
+  $('syncToken').value = state.sync.token || '';
+  renderSyncStatus();
 }
 
 function setLang(lang) {
@@ -1204,7 +1299,8 @@ function setLang(lang) {
 }
 
 async function exportData() {
-  const data = Object.assign({ exportedAt: new Date().toISOString(), app: 'treadmill', appVersion: APP_VERSION }, state);
+  // Το κλειδί του GitHub δεν μπαίνει ποτέ στο αρχείο αντιγράφου.
+  const data = Object.assign({ exportedAt: new Date().toISOString(), app: 'treadmill', appVersion: APP_VERSION }, state, { sync: Object.assign({}, state.sync, { token: '' }) });
   const json = JSON.stringify(data, null, 2);
   const name = `treadmill-backup-${todayStr()}.json`;
   const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -1235,7 +1331,9 @@ function importData(file) {
     try { data = JSON.parse(reader.result); } catch (e) { return toast(t('importBad')); }
     if (!data || typeof data !== 'object' || !Array.isArray(data.sessions)) return toast(t('importBad'));
     if (!(await confirmDialog(t('importConfirmTitle'), t('importConfirmBody', data.sessions.length), t('importJson')))) return;
+    const keepSync = Object.assign({}, state.sync, { since: null });
     state = normalize(data);
+    state.sync = keepSync;
     state.settings.seeded = true;
     persist();
     formDirty = false; editingId = null;
@@ -1376,7 +1474,9 @@ function bindEvents() {
   bindSegmented($('chartMetric'), (v) => { chartMetric = v; renderStatsCharts(); });
   $('btnPasteSteps').addEventListener('click', pasteSteps);
   $('btnEditSteps').addEventListener('click', () => editSteps(stepsTargetDay()));
-  $('btnStepsHelp').addEventListener('click', () => modal({ title: t('stepsHelpTitle'), body: t('stepsHelpBody'), cancelText: null }));
+  $('btnStepsHelp').addEventListener('click', () => modal({ title: t('stepsHelpTitle'), body: t('stepsHelpBody', esc(syncCommentsUrl())), cancelText: null }));
+  $('btnSyncSave').addEventListener('click', saveSyncSettings);
+  $('btnSyncNow').addEventListener('click', () => syncSteps(true));
 
   // Στόχοι
   $('view-goals').addEventListener('change', onGoalChange);
@@ -1409,7 +1509,10 @@ function bindEvents() {
 
   // Όταν η εφαρμογή ξαναγίνεται ορατή (π.χ. την επόμενη μέρα), ανανέωσε ημερομηνίες/σύνολα
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && currentView !== 'settings') renderView(currentView);
+    if (document.visibilityState === 'visible') {
+      if (currentView !== 'settings') renderView(currentView);
+      syncSteps();
+    }
   });
 }
 
@@ -1419,6 +1522,7 @@ function init() {
   applyI18n();
   bindEvents();
   showView('new');
+  syncSteps();
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

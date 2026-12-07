@@ -138,6 +138,7 @@
         </div>
         <div class="chart-box chart-small"><canvas id="chartSteps"></canvas></div>
         <p class="hint" data-i18n="last14Days"></p>
+        <p class="hint" id="hsSync"></p>
         <button class="link-btn" id="btnStepsHelp" data-i18n="stepsHelp"></button>
       </div>
 
@@ -259,6 +260,18 @@
       </div>
 
       <div class="card">
+        <div class="card-title" data-i18n="autoSteps"></div>
+        <p class="hint" data-i18n="autoStepsHint" style="margin-bottom:12px"></p>
+        <label class="field"><span class="field-label" data-i18n="syncRepo"></span>
+          <input id="syncRepo" class="input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+        <label class="field"><span class="field-label" data-i18n="syncToken"></span>
+          <input id="syncToken" class="input" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…"></label>
+        <button class="btn btn-primary btn-block" id="btnSyncSave" data-i18n="syncSave"></button>
+        <button class="btn btn-secondary btn-block" id="btnSyncNow" data-i18n="syncNow"></button>
+        <p class="hint" id="syncStatus"></p>
+      </div>
+
+      <div class="card">
         <div class="card-title" data-i18n="backup"></div>
         <p class="hint" data-i18n="backupHint"></p>
         <button class="btn btn-secondary btn-block" id="btnExport" data-i18n="exportJson"></button>
@@ -280,6 +293,10 @@
   </main>
 
   <nav class="tabbar" id="tabbar">
+    <button data-view="profile" class="tab">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      <span data-i18n="tabProfile"></span>
+    </button>
     <button data-view="new" class="tab">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
       <span data-i18n="tabNew"></span>
@@ -299,10 +316,6 @@
     <button data-view="weight" class="tab">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M9 9.5a4 4 0 0 1 6 0M12 9.5l1.2-1.6"/></svg>
       <span data-i18n="tabWeight"></span>
-    </button>
-    <button data-view="profile" class="tab">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-      <span data-i18n="tabProfile"></span>
     </button>
   </nav>
 
