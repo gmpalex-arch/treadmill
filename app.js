@@ -5,7 +5,7 @@
    Όλα τα δεδομένα μένουν στο localStorage της συσκευής.
    ===================================================================== */
 
-const APP_VERSION = '1.3.2';
+const APP_VERSION = '1.4.0';
 const STORE_KEY = 'treadmill.v1';
 const WALK_RUN_THRESHOLD = 6.5; // km/h
 
@@ -84,10 +84,11 @@ const I18N = {
     copyForShortcut: 'Για τη Συντόμευση (ενέργεια «Λήψη περιεχομένων URL»):', copyUrl: '📋 Αντιγραφή URL', copyAuth: '📋 Αντιγραφή τιμής Authorization',
     copied: 'Αντιγράφηκε ✓', copyFailed: 'Δεν έγινε αντιγραφή.',
     syncLast: 'Τελευταίος συγχρονισμός: {x}', syncNever: 'Δεν έχει γίνει ακόμα συγχρονισμός.', syncOff: 'Αυτόματα βήματα: ανενεργά (δες Ρυθμίσεις).',
-    dailySteps: 'Βήματα ημέρας 👣', fromHealth: 'από Health', pasteSteps: '📋 Επικόλληση', stepsManual: '✏️ Με το χέρι',
+    dailySteps: 'Όλα τα βήματα 👣', fromHealth: 'από Health', pasteSteps: '📋 Επικόλληση', stepsManual: '✏️ Με το χέρι',
     last14Days: 'Τελευταίες 14 ημέρες.', stepsHelp: 'Πώς στήνω τα αυτόματα βήματα;',
     stepsTotal: 'Σύνολο', stepsAvg: 'Μέσος όρος / ημέρα', stepsDaysRec: 'ημέρες με καταγραφή: {x}',
-    stepsNone: 'Δεν έχει καταγραφεί', stepsTreadmill: 'Στον διάδρομο: {x}', stepsDay: 'Βήματα',
+    stepsNone: 'Δεν έχει καταγραφεί', stepsTreadmill: 'Στον διάδρομο: {x}', stepsDay: 'Σύνολο ημέρας', treadmillSteps: 'Βήματα διαδρόμου', stepsAllDay: 'Βήματα (όλη η μέρα)',
+    stepsGoalHint: 'Μετράνε όλα τα βήματα της ημέρας από το Health (μαζί με τον διάδρομο). Όπου δεν υπάρχουν, μόνο του διαδρόμου.',
     stepsSaved: '👣 Αποθηκεύτηκαν: {x}', stepsDeleted: 'Τα βήματα της ημέρας σβήστηκαν',
     pasteFailed: 'Δεν βρήκα αριθμό βημάτων στο πρόχειρο. Γράψ\' τον με το χέρι.',
     stepsFor: 'Βήματα · {x}', stepsEditHint: 'Άφησέ το κενό για να σβήσεις την καταγραφή.', stepsInvalid: 'Μη έγκυρος αριθμός βημάτων.',
@@ -175,10 +176,11 @@ const I18N = {
     copyForShortcut: 'For the Shortcut (“Get Contents of URL” action):', copyUrl: '📋 Copy URL', copyAuth: '📋 Copy Authorization value',
     copied: 'Copied ✓', copyFailed: 'Could not copy.',
     syncLast: 'Last sync: {x}', syncNever: 'Not synced yet.', syncOff: 'Automatic steps: off (see Settings).',
-    dailySteps: 'Daily steps 👣', fromHealth: 'from Health', pasteSteps: '📋 Paste', stepsManual: '✏️ Manual',
+    dailySteps: 'All steps 👣', fromHealth: 'from Health', pasteSteps: '📋 Paste', stepsManual: '✏️ Manual',
     last14Days: 'Last 14 days.', stepsHelp: 'How do I set up automatic steps?',
     stepsTotal: 'Total', stepsAvg: 'Average / day', stepsDaysRec: 'days recorded: {x}',
-    stepsNone: 'Not recorded', stepsTreadmill: 'On the treadmill: {x}', stepsDay: 'Steps',
+    stepsNone: 'Not recorded', stepsTreadmill: 'On the treadmill: {x}', stepsDay: 'Day total', treadmillSteps: 'Treadmill steps', stepsAllDay: 'Steps (whole day)',
+    stepsGoalHint: 'Counts all of the day’s steps from Health (treadmill included). Where missing, treadmill steps only.',
     stepsSaved: '👣 Saved: {x}', stepsDeleted: 'Steps for the day removed',
     pasteFailed: 'No step count found on the clipboard. Type it in instead.',
     stepsFor: 'Steps · {x}', stepsEditHint: 'Leave it empty to remove the entry.', stepsInvalid: 'Invalid step count.',
@@ -800,7 +802,7 @@ function renderStats() {
     box(t('sessions'), fmt(tot.count)) +
     box(t('distance'), fmt(tot.distance, 2) + unit('km')) +
     box(t('calories'), fmt(tot.kcal) + unit('kcal')) +
-    box(t('steps'), fmt(tot.steps)) +
+    box(t('treadmillSteps'), fmt(tot.steps)) +
     box(t('time'), fmtDuration(tot.time)) +
     box(t('avgSpeed'), avgSpeed ? fmt(avgSpeed, 1) + unit('km/h') : '–');
 
@@ -817,9 +819,9 @@ function renderDayExtras(list) {
   const target = num(g.target);
   goalEl.hidden = !(target > 0);
   if (target > 0) {
-    const value = list.reduce((sum, s) => sum + metricValue(s, metric), 0);
+    const value = goalValue(metric, list, statsDay, statsDay);
     goalEl.innerHTML = `
-      <div class="goal-head"><div class="card-title" style="margin:0">${t('dailyGoal')}</div><div class="goal-period">${esc(metricShort(metric))}</div></div>
+      <div class="goal-head"><div class="card-title" style="margin:0">${t('dailyGoal')}</div><div class="goal-period">${esc(goalMetricLabel(metric))}</div></div>
       ${goalProgressHtml(metric, target, value)}`;
   }
 
@@ -945,6 +947,7 @@ async function syncSteps(manual = false) {
   persist();
   if (manual && !s.lastError) toast(changed.size ? t('syncDone', changed.size) : t('syncNothing'));
   if (currentView === 'stats') renderStats();
+  if (currentView === 'goals') renderGoals();
   if (currentView === 'settings') renderSyncStatus();
 }
 
@@ -1094,6 +1097,26 @@ function renderGoals() {
   }).join('') : `<div class="empty">${t('noRecords')}</div>`;
 }
 
+/** Τιμή στόχου στο διάστημα from..to (YYYY-MM-DD, μαζί και τα δύο).
+ *  Για τα βήματα: όλα τα βήματα της ημέρας από το Health όπου υπάρχουν (περιέχουν και τον διάδρομο),
+ *  αλλιώς τα βήματα των sessions εκείνης της ημέρας. */
+function goalValue(metric, list, from, to) {
+  if (metric !== 'steps') return list.reduce((sum, s) => sum + metricValue(s, metric), 0);
+  const perDay = {};
+  list.forEach((s) => { perDay[s.date] = (perDay[s.date] || 0) + metricValue(s, 'steps'); });
+  Object.keys(state.dailySteps).forEach((d) => {
+    if (d >= from && d <= to) perDay[d] = Math.max(state.dailySteps[d], perDay[d] || 0);
+  });
+  return Object.values(perDay).reduce((a, b) => a + b, 0);
+}
+const goalRange = (which) => {
+  const today = todayStr();
+  if (which === 'weekly') { const ws = weekStart(new Date()); return [toDateStr(ws), toDateStr(addDays(ws, 6))]; }
+  if (which === 'monthly') { const k = monthKey(new Date()); return [k + '-01', k + '-31']; }
+  return [today, today];
+};
+const goalMetricLabel = (metric) => (metric === 'steps' ? t('stepsAllDay') : metricShort(metric));
+
 const goalUnit = (metric) => ({ distance: 'km', kcal: 'kcal', steps: t('stepsUnit'), time: t('minUnit'), sessions: '' }[metric]);
 
 function goalProgressHtml(metric, target, value) {
@@ -1113,13 +1136,14 @@ function renderGoalCard(which, el, title, periodLabel, list) {
   const goal = state.goals[which];
   const metric = METRICS.includes(goal.metric) ? goal.metric : 'distance';
   const target = num(goal.target);
-  const value = list.reduce((sum, s) => sum + metricValue(s, metric), 0);
+  const value = goalValue(metric, list, ...goalRange(which));
   const options = METRICS.map((m) => `<option value="${m}" ${m === metric ? 'selected' : ''}>${metricShort(m)}</option>`).join('');
   const unitTxt = goalUnit(metric);
   const progress = target > 0 ? goalProgressHtml(metric, target, value) : `<div class="goal-msg">${t('goalNone')}</div>`;
 
   el.innerHTML = `
     <div class="goal-head"><div class="card-title" style="margin:0">${title}</div><div class="goal-period">${periodLabel}</div></div>
+    ${metric === 'steps' ? `<p class="hint" style="margin:-4px 2px 10px">${t('stepsGoalHint')}</p>` : ''}
     <div class="goal-controls">
       <label class="field" style="margin:0"><span class="field-label">${t('goalMetric')}</span>
         <select class="input" data-goal-metric="${which}">${options}</select></label>
